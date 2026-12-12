@@ -1,6 +1,6 @@
 {
   "name": "ahfora",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Agnostic Harness for Agents: a portable spec-driven development framework for AI coding agents.",
   "type": "module",
   "bin": { "ahfora": "bin/ahfora.js" },

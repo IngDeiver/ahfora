@@ -131,8 +131,8 @@ Both modes require Engram and follow the same specification, approval and verifi
 
 ### Codex with ChatGPT
 
-The Codex adapter requires an AHFORA version newer than 0.1.2. Check `ahfora --help`
-for `codex` in the client list if you are using an older installation.
+The Codex adapter is available from AHFORA 0.2.0. For existing installations,
+follow the [upgrade guide](docs/maintenance.md#upgrading-to-another-framework-version).
 
 Select `--clients codex` (`chatgpt` is an alias). Open the project root in Codex
 CLI, the Codex IDE extension or Codex in the ChatGPT desktop app. Sign in through

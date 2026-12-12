@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-12
 
 - Local OpenAI Codex support via `--clients codex`, `--clients chatgpt` or `all`,
   with four project-scoped TOML agents, shared skills and per-role model selection.
