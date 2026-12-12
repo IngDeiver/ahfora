@@ -130,8 +130,10 @@ Before invoking ANY subagent, resolve the user's selected model for that role us
 in the handoff. If unknown, ask the user and wait before invoking it. Never guess a
 model, silently choose a different provider, or treat unverified inheritance as proof.
 
-Every role must have file write/edit capability for its assigned artifacts. Native
-adapters enable editing; role scope still determines which files it may change.
+Every role must have file write/edit capability for its assigned artifacts. In
+local Codex, verify project trust, discovery of `.codex/agents/ahfora-*.toml` and
+the parent session's permissions. Use the named AHFORA roles, not generic workers.
+The approved role scope still determines which files a specialist may change.
 Check the effective permissions before delegation. Do not impose a read-only agent
 mode on spec-author/planner merely because they do not write application code:
 they must be able to create and edit their Markdown deliverables.

@@ -24,9 +24,13 @@ vendor their agents, skills or implementation and is not affiliated with them.
   [skills](https://opencode.ai/docs/skills/): native adapters and shared skill discovery.
 - [Gemini CLI subagents](https://geminicli.com/docs/core/subagents/) and
   [skills](https://geminicli.com/docs/cli/skills/): native adapters and delegation limits.
+- [Codex custom agents](https://developers.openai.com/codex/subagents/),
+  [project instructions](https://developers.openai.com/codex/guides/agents-md/) and
+  [skills](https://developers.openai.com/codex/skills/): local discovery and delegation.
 - [Engram](https://github.com/Gentleman-Programming/engram): persistent project memory.
 
-Compatibility documentation was reviewed on 2026-10-28. Provider behavior can change;
+Compatibility documentation was reviewed on 2026-10-28 and Codex on 2026-12-12.
+Provider behavior can change;
 verify the user's installed client before relying on a capability. Native adapter
 registration is distinct from an independent permission sandbox. The canonical
 workflow remains the same when a client needs sequential role execution.

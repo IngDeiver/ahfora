@@ -10,7 +10,8 @@ Usage:
   ahfora --version
 
 Options:
-  --clients <list>  generic (default), all, or comma-separated claude,opencode,gemini
+  --clients <list>  generic (default), all, or comma-separated ${clients.join(',')}
+                    chatgpt is an alias for local Codex, not a web chat installer
   --dry-run        Preview installation without changing files
   -h, --help       Show this help
   -v, --version    Show the package version
@@ -18,6 +19,7 @@ Options:
 Examples:
   npx ahfora@latest init . --clients all
   npx ahfora@latest init my-project --clients opencode
+  npx ahfora@latest init my-project --clients codex
   npx ahfora@latest init . --dry-run
 
 Creates instructions, skills, templates, and optional client adapters.
@@ -49,8 +51,9 @@ export function parseArgs(args) {
   if (rawClients === 'all') selected = [...clients];
   else if (rawClients === 'generic') selected = [];
   else {
-    selected = [...new Set(rawClients.split(',').map(value => value.trim()))];
-    if (selected.some(value => !clients.includes(value))) throw new Error('Unknown client. Choose generic, all, or claude,opencode,gemini.');
+    const names = rawClients.split(',').map(value => value.trim());
+    selected = [...new Set(names.map(name => name === 'chatgpt' ? 'codex' : name))];
+    if (selected.some(value => !clients.includes(value))) throw new Error(`Unknown client. Choose generic, all, or ${clients.join(',')} (chatgpt aliases codex).`);
   }
   return { target: target ?? '.', selected, dryRun };
 }
@@ -70,7 +73,12 @@ export async function run(args, { cwd = process.cwd(), stdout = process.stdout, 
       if (options.dryRun || entry.action === 'preserve') stdout.write(`  ${entry.action}: ${entry.path}\n`);
     }
     stdout.write(`${Object.entries(counts).map(([action, count]) => `${count} ${action}`).join(', ')}\n`);
-    if (!options.dryRun) stdout.write('Next: open or restart your compatible AI client in this directory and describe what you want to build. AHFORA starts from the project instructions; no activation prompt is needed.\n');
+    if (!options.dryRun) {
+      if (options.selected.includes('codex')) {
+        stdout.write('Codex: review project trust and verify the four .codex/agents/ roles in a local CLI, IDE or desktop session.\n');
+      }
+      stdout.write('Next: open or restart your compatible AI client in this directory and describe what you want to build. AHFORA starts from the project instructions; no activation prompt is needed.\n');
+    }
     return 0;
   } catch (error) { stderr.write(`AHFORA: ${error.message}\n`); return 1; }
 }

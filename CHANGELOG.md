@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Local OpenAI Codex support via `--clients codex`, `--clients chatgpt` or `all`,
+  with four project-scoped TOML agents, shared skills and per-role model selection.
+
 ## 0.1.2 — 2026-12-12
 
 - First-use guide, editable constitution confirmation within bootstrap and clearer

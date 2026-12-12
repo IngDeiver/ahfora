@@ -17,8 +17,8 @@ Your coding agent then follows the process with you.
 
 AHFORA is model- and application-stack-agnostic. It deliberately requires
 [Engram](https://github.com/Gentleman-Programming/engram) for persistent memory.
-It supports native adapters for Claude Code, OpenCode and Gemini CLI, plus a generic
-sequential-role mode for other capable coding agents.
+It supports native adapters for Claude Code, OpenCode, Gemini CLI and OpenAI Codex,
+plus a generic sequential-role mode for other capable coding agents.
 
 ## Quick start: install, open, describe
 
@@ -30,8 +30,8 @@ With **Node.js 22 or later**, start from your project's root directory:
    npx ahfora@latest init . --clients all
    ```
 
-2. **Open or restart your AI client** in that directory: Claude Code, OpenCode or
-   Gemini CLI.
+2. **Open or restart your AI client** in that directory: Claude Code, OpenCode,
+   Gemini CLI or local Codex.
 3. **Describe what you want to build**, for example:
 
    > Build a task manager with projects, due dates and reminders.
@@ -89,11 +89,14 @@ installation, automatic provider setup, or model API key requirement in the CLI.
 ## Install into a project
 
 ```sh
-# Existing repository, with all three native adapters
+# Existing repository, with all native adapters
 npx ahfora@latest init . --clients all
 
 # New directory, OpenCode adapter
 npx ahfora@latest init my-project --clients opencode
+
+# Local Codex, including sign-in with ChatGPT
+npx ahfora@latest init my-project --clients codex
 
 # Selected adapters
 npx ahfora@latest init . --clients claude,gemini
@@ -114,7 +117,7 @@ PowerShell. For reproducible installations, replace `@latest` with an exact rele
 - **Generic (default):** installs the shared instructions, roles, skills and templates
   for clients that automatically load `AGENTS.md`, without native subagent registration.
   The agent can perform the roles sequentially; separate contexts are not required.
-- **Native adapters:** select `claude`, `opencode`, `gemini`, or `all` to also register
+- **Native adapters:** select `claude`, `opencode`, `gemini`, `codex`, or `all` to also register
   specialist subagents in those clients' own directories. The main agent delegates
   work to them while following the same canonical rules.
 
@@ -124,8 +127,19 @@ problem and offers a viable alternative before continuing in another mode. Seque
 execution or saving a specialist's text on its behalf requires an explicit, scoped
 decision; a previously approved fallback can be reused with a visible explanation.
 
-For Claude Code, OpenCode or Gemini CLI, select the matching adapter. Both modes
-require Engram and follow the same specification, approval and verification process.
+Both modes require Engram and follow the same specification, approval and verification process.
+
+### Codex with ChatGPT
+
+The Codex adapter requires an AHFORA version newer than 0.1.2. Check `ahfora --help`
+for `codex` in the client list if you are using an older installation.
+
+Select `--clients codex` (`chatgpt` is an alias). Open the project root in Codex
+CLI, the Codex IDE extension or Codex in the ChatGPT desktop app. Sign in through
+the client and review the project's trust prompt. Start a fresh local session with
+Engram available and describe your change. The main session coordinates the four
+roles in `.codex/agents/` and uses the shared skills. A regular ChatGPT web chat
+doesn't load these local files. See [Codex setup and checks](docs/clients.md#local-codex).
 
 ## Start working with your AI
 
@@ -135,7 +149,7 @@ Open your AI client inside the project and describe what you want to develop:
 
 **No activation prompt is needed.** The client loads the project's instructions and
 the agent starts AHFORA's readiness checks and SDD workflow automatically. OpenCode
-loads `AGENTS.md`; the Claude and Gemini adapters import it from their native context
+and Codex load `AGENTS.md`; the Claude and Gemini adapters import it from their native context
 files. If the client was already open during installation, restart it once to load
 the new instructions. See [client integration](docs/clients.md).
 
@@ -200,10 +214,12 @@ your-project/
     └── LICENSE                      # Framework's MIT license; not your app's license
 ```
 
-Selected adapters add `.claude/agents/`, `.opencode/agents/`, or `.gemini/agents/`.
+Selected adapters add `.claude/agents/`, `.opencode/agents/`, `.gemini/agents/`
+or `.codex/agents/`.
 Claude also gets thin skill bridges and `CLAUDE.md`; Gemini gets `GEMINI.md`.
 The main instruction entry points direct the client to the canonical `AGENTS.md`.
-Native adapters enable file editing for their roles. Gemini also receives a project
+Roles need permission to edit their assigned files. Codex inherits permissions from
+the parent session. Gemini also receives a project
 `settings.json` with `auto_edit`; existing settings are preserved. Each role must
 still stay within its assigned artifacts and the approved scope.
 

@@ -11,10 +11,11 @@ names can change; check the installed version rather than inferring them from a 
 | `opencode` | `AGENTS.md` | `.opencode/agents/ahfora-*.md` | Shared `.agents/skills/` discovery |
 | `claude` | `CLAUDE.md` → `AGENTS.md` | `.claude/agents/ahfora-*.md` | `.claude/skills/` bridges → shared canonical skills |
 | `gemini` | `GEMINI.md` → `AGENTS.md` | `.gemini/agents/ahfora-*.md` | Shared `.agents/skills/` discovery |
+| `codex` (alias `chatgpt`) | `AGENTS.md` | `.codex/agents/ahfora-*.toml` | Shared `.agents/skills/` discovery |
 
 Claude's `CLAUDE.md` uses the documented `@AGENTS.md` import; Gemini's `GEMINI.md`
 uses `@./AGENTS.md`. The native context loader includes the canonical instructions
-when opening the project. OpenCode discovers `AGENTS.md` directly. The user simply
+when opening the project. OpenCode and Codex discover `AGENTS.md` directly. The user simply
 requests development; the orchestrator performs readiness checks automatically and
 does not require a bootstrap prompt, a framework name or a manual role selection.
 
@@ -30,6 +31,32 @@ skill directory. No symbolic links are required.
 Restart/reload the client after installation, especially when its first agents/skills
 directory was created during a running session. In OpenCode, restart after changing
 agent/config files. Verify discovery and permissions in a new session.
+
+## Local Codex
+
+1. Choose `--clients codex` or `--clients all`. `chatgpt` selects the same adapter;
+   the manifest and model profiles use `codex` once. Open the project root in a
+   local Codex client supporting standalone custom agents. Sign in with ChatGPT
+   if your account supports it. Authentication belongs to the client.
+2. Review the project before trusting it. Codex can skip project configurations
+   in an untrusted workspace. Check for `AGENTS.override.md`, conflicting role
+   definitions and disabled subagents if discovery fails. AHFORA doesn't write
+   `.codex/config.toml`, change trust, or configure the user's account.
+3. Start a new session. Check the `ahfora-spec-author`, `ahfora-planner`,
+   `ahfora-developer` and `ahfora-qa-engineer` roles, the shared skills and the
+   parent's Engram connection. The roles inherit the parent's permissions and
+   available MCP servers. Follow the normal failure protocol for missing roles,
+   blocked writes or unverified routing. Relay hidden planner questions once.
+4. For explicit model choices, use `modelProfiles.user-selected.codex` and
+   `modelProfiles.high-reasoning.codex` in `.ahfora/project.json`. If adding Codex
+   to an older settings file, missing keys mean unconfirmed. New TOML files omit
+   `model` until configured. Reconcile any existing role's `model` with the desired
+   selection: a custom agent file can take precedence over a spawn request.
+
+The CLI, IDE extension and desktop app can use these files for local work. Hosted
+ChatGPT and cloud sessions have their own capabilities. Do not assume that a web
+chat sees the checkout, local roles, credentials or Engram. Only use generic mode
+where the required tools and project instruction loading have been verified.
 
 ## Planner interaction
 
@@ -115,8 +142,10 @@ overridden. Reload the client after updating native permission definitions.
 
 ## Compatibility evidence
 
-The native file layouts and shared skill conventions were reviewed against official
-documentation on 2026-10-28. Automated tests check generated artifacts and actual npm
+The original adapters were reviewed on 2026-10-28. On 2026-12-12, Codex CLI
+0.177.3 `debug prompt-input` exposed the AHFORA project instructions, four custom
+roles and seven skills in a trusted disposable repository. This checks discovery,
+not a live delegation. Automated tests check generated artifacts and actual npm
 installation. Native client sessions, account-specific model routing and Engram
 connections require the [behavioral evaluation](behavioral-evaluation.md) in that
 environment. These are different kinds of evidence.
@@ -131,4 +160,8 @@ References: [Claude agents](https://code.claude.com/docs/en/sub-agents),
 [Gemini context imports](https://geminicli.com/docs/reference/memport/),
 [Gemini skills](https://geminicli.com/docs/cli/skills/),
 [Gemini approval mode](https://geminicli.com/docs/cli/settings/),
+[Codex custom agents](https://developers.openai.com/codex/subagents/),
+[Codex authentication](https://developers.openai.com/codex/auth/),
+[Codex project instructions](https://developers.openai.com/codex/guides/agents-md/),
+[Codex skills](https://developers.openai.com/codex/skills/),
 [shared skill discovery](https://agentskills.io/integrate-skills).

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, rm, readdir, symlink, link } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { clients } from '../src/adapters.js';
 import { scaffold, planInstallation } from '../src/scaffold.js';
 
 async function workspace(t) {
@@ -22,7 +23,9 @@ test('generates a generic framework without application or CLI source files', as
   assert.deepEqual(JSON.parse(await readFile(join(root, '.ahfora/manifest.json'))).requestedAdapters, []);
   assert.equal(result.entries.some(entry => /\.(js|mjs|ts)$/.test(entry.path)), false);
   assert.equal(result.entries.some(entry => entry.path === 'package.json'), false);
-  assert.equal(result.entries.some(entry => entry.path.startsWith('.claude/')), false);
+  for (const client of clients) {
+    assert.equal(result.entries.some(entry => entry.path.startsWith(`.${client}/`)), false);
+  }
   await assert.rejects(readFile(join(root, '.ahfora-install.lock')), { code: 'ENOENT' });
 });
 
@@ -69,14 +72,22 @@ test('merges instruction entry points once and preserves original CRLF content',
 
 test('all native adapters reference canonical contracts and guard planner routing', async t => {
   const root = await workspace(t);
-  await scaffold(root, ['claude', 'opencode', 'gemini']);
-  for (const client of ['claude', 'opencode', 'gemini']) {
+  await scaffold(root, clients);
+  for (const client of clients) {
     for (const role of ['spec-author', 'planner', 'developer', 'qa-engineer']) {
-      const adapter = await readFile(join(root, `.${client}/agents/ahfora-${role}.md`), 'utf8');
+      const extension = client === 'codex' ? 'toml' : 'md';
+      const adapter = await readFile(join(root, `.${client}/agents/ahfora-${role}.${extension}`), 'utf8');
       assert.match(adapter, new RegExp(`\\.ahfora/agents/${role}\\.md`));
       assert.match(adapter, /Do not spawn nested subagents/);
-      assert.doesNotMatch(adapter, /^model: /m);
+      assert.doesNotMatch(adapter, /^model\s*[:=]/m);
       assert.match(adapter, /MODEL GATE/);
+      if (client === 'codex') {
+        assert.equal(adapter.match(/^name = "([^"]+)"$/m)?.[1], `ahfora-${role}`);
+        assert.match(adapter, /^description = ".+"$/m);
+        assert.match(adapter, /developer_instructions = '''\n[\s\S]+\n'''\n$/);
+        assert.doesNotMatch(adapter, /^(sandbox_mode|approval_policy|model_provider|model_reasoning_effort|\[mcp_servers)/m);
+        if (role === 'qa-engineer') assert.match(adapter, /next_role: developer/);
+      }
       if (client === 'opencode') {
         assert.match(adapter, /^  edit: allow$/m);
         assert.doesNotMatch(adapter, /edit:\s+deny|"\*": deny|"specs\/\*\*": allow/);
@@ -90,6 +101,32 @@ test('all native adapters reference canonical contracts and guard planner routin
   assert.match(bridge, /\.agents\/skills\/ahfora-sdd\/SKILL\.md/);
   assert.match(bridge, /Return blocked if it cannot be read/);
   assert.equal(JSON.parse(await readFile(join(root, '.gemini/settings.json'), 'utf8')).general.defaultApprovalMode, 'auto_edit');
+});
+
+test('adding Codex preserves local settings, custom roles and older model profiles', async t => {
+  const root = await workspace(t);
+  await scaffold(root, ['opencode']);
+  const projectPath = join(root, '.ahfora/project.json');
+  const project = JSON.parse(await readFile(projectPath));
+  for (const profile of Object.values(project.modelProfiles)) {
+    assert.equal(profile.codex, null);
+    delete profile.codex;
+  }
+  await writeFile(projectPath, JSON.stringify(project));
+  const config = '[agents]\nenabled = false\n';
+  const custom = 'name = "ahfora-planner"\ndescription = "Custom"\ndeveloper_instructions = "Local rules"\n';
+  const planner = '.codex/agents/ahfora-planner.toml';
+  await mkdir(join(root, '.codex/agents'), { recursive: true });
+  await writeFile(join(root, '.codex/config.toml'), config);
+  await writeFile(join(root, planner), custom);
+  const result = await scaffold(root, ['codex']);
+  assert.equal(result.entries.find(entry => entry.path === planner).action, 'preserve');
+  assert.equal(await readFile(join(root, planner), 'utf8'), custom);
+  assert.equal(await readFile(join(root, '.codex/config.toml'), 'utf8'), config);
+  assert.deepEqual(JSON.parse(await readFile(projectPath)), project);
+  assert.deepEqual(JSON.parse(await readFile(join(root, '.ahfora/manifest.json'))).requestedAdapters, ['codex', 'opencode']);
+  const repeated = await scaffold(root, ['codex']);
+  assert.ok(repeated.entries.every(entry => ['preserve', 'unchanged'].includes(entry.action)));
 });
 
 test('existing Gemini configuration is preserved rather than granting broader permissions silently', async t => {
@@ -181,12 +218,29 @@ test('new native roles use user-selected per-client models and preserve later ov
   assert.equal(await readFile(path, 'utf8'), before);
 });
 
+test('Codex uses the selected models per role without creating project settings', async t => {
+  const root = await workspace(t);
+  await mkdir(join(root, '.ahfora'));
+  const modelProfiles = {
+    'user-selected': { codex: 'team-"choice"\\local', generic: 'unrelated' },
+    'high-reasoning': { codex: 'team-planner' },
+  };
+  await writeFile(join(root, '.ahfora/project.json'), JSON.stringify({ modelProfiles }));
+  await scaffold(root, ['codex']);
+  assert.deepEqual(await readdir(join(root, '.codex')), ['agents']);
+  for (const role of ['spec-author', 'planner', 'developer', 'qa-engineer']) {
+    const adapter = await readFile(join(root, `.codex/agents/ahfora-${role}.toml`), 'utf8');
+    const model = JSON.parse(adapter.match(/^model = (.+)$/m)[1]);
+    assert.equal(model, role === 'planner' ? 'team-planner' : modelProfiles['user-selected'].codex);
+  }
+});
+
 test('invalid model configuration fails before any framework files are generated', async t => {
   const root = await workspace(t);
   await mkdir(join(root, '.ahfora'));
-  for (const model of [123, 'bad\nmodel', 'inherit', 'high-reasoning']) {
-    await writeFile(join(root, '.ahfora/project.json'), JSON.stringify({ modelProfiles: { 'user-selected': { opencode: model } } }));
-    await assert.rejects(scaffold(root, ['opencode']), /model/i);
+  for (const model of [123, 'bad\nmodel', 'inherit', 'high-reasoning', '\ud800']) {
+    await writeFile(join(root, '.ahfora/project.json'), JSON.stringify({ modelProfiles: { 'user-selected': { opencode: model, codex: model } } }));
+    for (const client of ['opencode', 'codex']) await assert.rejects(scaffold(root, [client]), /model/i);
     assert.deepEqual(await readdir(root), ['.ahfora']);
   }
 });

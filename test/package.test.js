@@ -38,6 +38,9 @@ test('published tarball includes hidden templates and runs through offline npm e
   assert.match(await readFile(join(destination, 'GEMINI.md'), 'utf8'), /^@\.\/AGENTS\.md$/m);
   assert.match(await readFile(join(destination, 'AGENTS.md'), 'utf8'), /AHFORA orchestration contract/);
   assert.match(await readFile(join(destination, '.claude/agents/ahfora-planner.md'), 'utf8'), /MODEL GATE/);
+  assert.match(await readFile(join(destination, '.codex/agents/ahfora-planner.toml'), 'utf8'), /\.ahfora\/planning-dialogue\.md/);
+  const manifest = JSON.parse(await readFile(join(destination, '.ahfora/manifest.json')));
+  assert.deepEqual(manifest.requestedAdapters, ['claude', 'codex', 'gemini', 'opencode']);
   assert.match(await readFile(join(destination, '.gitignore'), 'utf8'), /\.ahfora\/state\/local/);
   assert.deepEqual(JSON.parse(await readFile(join(destination, '.ahfora/state/spec-ids.json'), 'utf8')), { schemaVersion: 1, lastIssued: 0, reservations: [] });
   assert.match(await readFile(join(destination, '.ahfora/templates/spec.md'), 'utf8'), /^id: "<four-digit-id>"$/m);

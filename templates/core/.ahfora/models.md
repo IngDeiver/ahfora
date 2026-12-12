@@ -42,3 +42,8 @@ mismatch between requested and effective configuration before delegation.
 Restart/reload the client when native definitions change. Each role repeats the
 model gate on entry and reports missing confirmation rather than proceeding blindly.
 The agent keeps the original feature request while resolving this prerequisite.
+
+For local Codex, use the `codex` profile key even when signed in with ChatGPT.
+Check the effective model against `.codex/agents/ahfora-<role>.toml` and the
+session's subagent settings. A role's configured model can override a spawn
+request. `high-reasoning` is a profile, not a `model_reasoning_effort` value.
