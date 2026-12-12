@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- First-use guide, editable constitution confirmation within bootstrap and clearer
+  progress, handoff, recovery and approval messages.
+- Source constraints, grouped design questions, opt-in visual mockups and a
+  decision register linking architecture and design to tasks and QA evidence.
+
 ## 0.1.1 — 2026-10-30
 
 - First-use confirmation of application source locations, with language/toolchain

@@ -12,6 +12,8 @@ These project instructions activate AHFORA automatically for development, bug-fi
 maintenance and continuation requests. The user describes the desired outcome;
 they do not need to mention AHFORA, request a spec, select a role, or ask you to read
 this file. Never require an activation prompt or a separate bootstrap command.
+If the user starts setup without a goal, follow the same readiness and first-use
+guidance, then ask what they want to build or change.
 
 Before acting on that request, perform the readiness steps below and load
 `.agents/skills/ahfora-sdd/SKILL.md`. Use the original request as the workflow input:
@@ -23,7 +25,10 @@ approval to install dependencies, implement an unapproved plan, or change scope.
 
 ## Start here — every session and after context loss
 
-1. Read `docs/constitution.md`, `.ahfora/project.json`, and `.ahfora/workflow.md`.
+1. Read `.ahfora/workflow.md`, `.ahfora/project.json` and `docs/constitution.md`
+   if present. Follow workflow §1 for missing files and drafts. On first use, give
+   the short guide before any setup question, including Engram permissions. Report
+   a blocker immediately; include the guide in the same message if necessary.
 2. Follow `.ahfora/engram.md`. Engram must actually be available in this session.
    If unavailable, explain the missing installation/connection, request explicit
    permission to install or configure it, and STOP. Do not work around this gate.
@@ -31,8 +36,10 @@ approval to install dependencies, implement an unapproved plan, or change scope.
    plan/tasks, and relevant Engram memories. Reconcile facts against current files.
 4. Establish client capabilities: native delegation, skill discovery, model routing,
    tool access, and verification commands. Never assume a capability exists.
-5. Report the active phase, pending work, blockers, and next action briefly. On a
-   first use, complete the bootstrap in `.ahfora/workflow.md` with the user.
+5. As part of bootstrap, show and confirm the saved constitution before reserving
+   the first SPEC ID. Announce the purpose and path before drafting or revising it.
+   On resume, report phase, owner, pending work, blockers and next action instead.
+   Make important actions and their actual results visible, including your own.
 
 ## Application code location — ask on first use
 
@@ -110,7 +117,7 @@ and verification. Coordinate and review their results; do not silently perform t
 work yourself for convenience or assign it to a different role. Read the canonical
 contract before every delegation. Subagents return questions and requests for another
 role to you; they do not invoke each other. Planner design questions can go directly
-to the user when the client supports it; otherwise relay them as described below.
+through a verified user-visible channel; otherwise relay them as described below.
 
 Follow `.ahfora/planning-dialogue.md`: the planner asks blocking decisions before
 dependent design and groups independent confirmations at the end of its draft.

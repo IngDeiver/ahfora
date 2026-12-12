@@ -13,14 +13,39 @@ phase when its gates are satisfied. Reuse confirmed settings instead of repeatin
 setup questions. Ask only for missing decisions, permissions and required approvals;
 never require the user to activate AHFORA or name the next role.
 
-1. Read `AGENTS.md`, the constitution, project configuration, and Engram protocol.
+On first project use, before the first setup question, give a short guide in the
+user's language. Adapt this example to actual files and confirmed paths:
+
+> We agree on requirements, design the solution, implement it and verify the result.
+> First we'll review your project rules and architecture in `docs/constitution.md`.
+> Each change gets a numbered folder in `specs/`. As we go, `spec.md` defines what
+> you need, `plan.md` how it works, `tasks.md` the work and progress, and
+> `verification.md` the checks and results. `.ahfora/` holds instructions, state
+> and approvals; we'll agree where application code goes. I coordinate the roles.
+> In chat you can request edits, confirm the rules, approve the spec, approve the
+> plan and tasks together, then accept verified work.
+
+Continue without asking for acknowledgment. Never delay disclosure of a blocker
+or skip readiness checks. On resume, give phase, owner, pending work, blockers and
+next step instead. Repeat the guide only on request, without restarting setup.
+
+Throughout the workflow, briefly announce important actions, including your own
+before any SPEC: phase, actor, verb, path and purpose. Distinguish analysis,
+creation, completing a template, updates, review and confirmation. Report the
+actual result, link saved work and give the next action. Disclose failed attempts
+and what remains unsaved. Avoid narrating individual tool calls.
+
+1. Read `AGENTS.md`, the constitution if present, project configuration and Engram protocol.
 2. Verify Engram tools in the current session. Missing access blocks all SDD work;
    installation/configuration is permitted only after explicit user authorization.
 3. Detect native subagents, skills, model selection and available execution tools.
    Record native or sequential-role operation. Never pretend delegation occurred.
-4. For an existing codebase, inspect entry points, modules, tests, dependencies and
-   conventions. Present observed behavior separately from intended behavior. Ask
-   what must be retained; a baseline spec does not legitimize an observed defect.
+4. Summarize the original goal in a sentence; ask what to build or change only if
+   missing. Inspect supplied references, rules, files and prior agreements. For a
+   new project, say if there is no application code; do not generate any to inspect.
+   For an existing codebase, inspect documentation, configuration, entry points,
+   modules, tests, dependencies and conventions. Separate observed from intended
+   behavior. Ask what to retain; a baseline spec does not legitimize a defect.
 5. Confirm the application source location using the first-use question in `AGENTS.md`.
    Ask for the owner's folder/path choice or confirmation of the existing layout,
    then STOP and wait. Do not assume `src`, `bin`, the project root or a toolchain
@@ -28,9 +53,10 @@ never require the user to activate AHFORA or name the next role.
    constitution's Application layout section and Engram; reuse an already confirmed
    answer. If the stack is undecided, keep paths pending and resolve this choice
    before dependent planning, project-generator commands or application code writes.
-6. Ask the owner about purpose, scale, constraints and architecture. Offer practical
+6. Clarify purpose, users, scope, scale, data, constraints, infrastructure,
+   technology and architecture as applicable. Offer practical
    alternatives with complexity, maintenance and operational tradeoffs. Record the
-   approved choice in the constitution and Engram. Simplicity is a valid choice.
+   approved choice in the constitution and Engram. Recommend the simplest viable option.
 7. Confirm verification commands and testing environments. Do not invent commands
    from the framework. Unknown commands stay unresolved until confirmed.
 8. Resolve the user's chosen model for EVERY role using `.ahfora/models.md` and
@@ -40,6 +66,40 @@ never require the user to activate AHFORA or name the next role.
    choice within the user's limits; the other roles use `user-selected` by default.
    These may all be the same model. Profile labels are not provider IDs. Missing or
    unavailable routing requires an informed user decision, never a guessed fallback.
+
+### Constitution within the initial confirmations
+
+The orchestrator owns `docs/constitution.md`, the first project-wide agreement.
+Explain what you found before drafting. Installation, a template, code or a draft
+does not establish consent.
+
+- First setup: complete the template or create a draft if absent. Keep observations,
+  confirmed decisions, recommendations and open questions separate. Cover the
+  project choices above, their rationale, source layout, quality checks and operating
+  limits. Defer feature details to specification or planning with a reason and
+  revisit point. Never infer paths, commands, providers or permissions.
+- Interrupted draft: recover its version, original goal, answers and open points.
+  Resume from the last change.
+- Confirmed constitution: reuse a compatible agreement by linking
+  it and summarizing applicable rules; do not regenerate or reconfirm it per spec.
+- Conflict: identify the rule and impact. Propose a separate amendment under the
+  constitution's Amendments procedure; preserve the baseline and history. Investigate
+  missing or inconsistent prior agreements before reconstructing or relying on them.
+
+Group related missing questions at their usual decision points. Keep a stable
+reference per decision, resolve dependencies first and STOP after each batch.
+Within the initial confirmations, link the saved draft, show its version,
+decisions and pending items, ask “Do you confirm this
+constitution or what would you change?” and STOP. A partial or conditional answer
+leaves it open. Update only affected content, show the new version and differences,
+then present it again. Record the owner's explicit response to the latest presented
+version, UTC date and reference in the constitution and Engram. Reuse an unambiguous
+confirmation of that complete version; do not ask twice.
+
+Before reserving the first SPEC ID, the constitution MUST be confirmed and mandatory
+bootstrap items resolved. This agreement needs no spec ID, lifecycle record or SPEC
+approval. It neither approves requirements nor authorizes implementation. Continue
+the original request through normal reservation, announcement and spec-author handoff.
 
 ## 2. Identity and artifact ownership
 
@@ -59,8 +119,9 @@ never require the user to activate AHFORA or name the next role.
   `verification.md` when verification work begins. No empty artifacts imply approval.
 - The orchestrator owns lifecycle and approval records. Task owners update their
   task progress in `tasks.md`; QA owns its evidence. History is appended at closure.
-- Local IDs are `FR-001`, `NFR-001`, `AC-001`, `T-001`, `V-001`; cross-spec references
-  include the full spec ID. Deleted IDs are retired, never reassigned.
+- Local IDs are `FR-001`, `NFR-001`, `AC-001`, `D-001`, `T-001`, `V-001`;
+  cross-spec references include the full spec ID. Reuse existing decision IDs
+  across handoffs, never restart numbering per role. Retire deleted IDs permanently.
 
 ## 3. Lifecycle and transition gates
 
@@ -103,6 +164,30 @@ The user can approve by conversation; the orchestrator records that approval, no
 fabricated signature. A request to draft or implement is not automatically approval
 of a document that the user has not seen. Present the artifacts and material changes.
 
+Before each approval or acceptance request, show the SPEC ID/title, phase, links to
+the exact artifacts, previous approved and proposed versions, changes, tradeoffs,
+risks, evidence or pending work, and what the decision enables. Explain that a
+revision is a version of each document, not the lifecycle write counter. Invite
+edits in chat and ask one explicit question naming the documents and versions.
+An unambiguous yes to that single request suffices. For a conditional or unclear
+reply, clarify or revise and ask again; it grants no approval. A design
+answer is not plan approval, and acceptance does not authorize deployment.
+
+Link the recorded decision. Before relying on it, reconcile the gate, versions,
+snapshot digests and current definitions, accounting for approved changes and
+progress-only edits below. Investigate discrepancies before advancing. Omit transient
+approval labels from documents to be frozen. Resolve legacy draft labels through
+matching records and snapshots, never by editing historical evidence.
+
+During the existing plan completeness review, the orchestrator MUST trace sources,
+exceptions, constitution and approved choices to the decision register and check
+every proposed design element against its basis. Trace each active decision to
+tasks and planned checks. Return gaps to the responsible author before requesting
+approval, even if every listed scenario has a test. In chat include the planner's
+design, infrastructure and task brief from [planning dialogue](planning-dialogue.md),
+including the full register link, counts by area and change type, conflicts and
+pending decisions. Keep the single joint approval of plan and task definitions.
+
 - Requirement changes increment the spec revision and invalidate affected design,
   task approval, and verification. Return to spec approval.
 - Design/task-definition changes increment the relevant revisions and require plan
@@ -116,14 +201,28 @@ of a document that the user has not seen. Present the artifacts and material cha
 
 ## 5. Delegation and concurrency
 
-Use the handoff template with paths and concise relevant context. Required result
-statuses are `ready`, `needs-input`, `blocked`, or `failed`, with artifacts changed,
+Use the handoff template with paths and concise relevant context. Include original
+source references or sanitized excerpts, exceptions and approved overrides. Report
+missing material sources; never claim to have reconciled unseen instructions.
+Required statuses are `ready`, `needs-input`, `blocked`, or `failed`, with artifacts changed,
 requirements/tasks covered, evidence, unresolved questions and suggested next action.
 These are handoff statuses, not lifecycle phases. A role cannot self-approve a gate.
 
+Before delegation, retry or resumption, show the SPEC ID/title, phase, intended
+role, purpose and expected output path. Distinguish intent from confirmed execution;
+identify actual parallel owners or approved sequential mode. On return, including
+`ready`, name the responsible role, relay unseen `user_message` content once, link
+outputs and report blockers, next actor and action. Record actual delivery and
+resume references in the handoff; permission alone does not prove delivery.
+
+At implementation milestones and recovery, derive totals by status from `tasks.md`,
+identifying blockers and who can resolve them. Separate approved cancellations from
+active work. Never infer progress from IDs or duplicate the ledger. Reconcile earlier
+answers and pending decisions before asking again or resuming a role.
+
 Planner decision dialogue follows `.ahfora/planning-dialogue.md`. Blocking choices
 are asked before dependent design; independent confirmations can be grouped at the
-end of a draft. Direct questions are used only when the client supports them. Otherwise
+end of a draft. Direct questions require a verified user-visible channel. Otherwise
 the planner returns `needs-input`; the main agent faithfully presents its questions,
 waits, and resumes the same responsible planner with the user's answers. It must not
 answer in the user's place. Pending required decisions prevent `ready` and plan approval.
@@ -214,6 +313,9 @@ Missing environments and skipped tests are recorded as `not-run`, not `pass`.
 Before requesting final acceptance, verify all of these:
 
 - Current spec and design match the intended implemented behavior.
+  QA has reconciled each applicable decision with the integrated result in
+  `verification.md`. Missing or stale required evidence blocks acceptance;
+  approved exclusions must be justified and are never passing results.
 - Every in-scope FR/NFR has acceptance criteria and verification evidence, including
   applicable failure cases. Measurable NFRs were actually measured as specified.
 - Every task is done with evidence, or removed by an approved scope revision.
@@ -225,12 +327,16 @@ Before requesting final acceptance, verify all of these:
 - For change specs, affected current contracts and appended histories are reconciled
   as described in the maintenance skill. If applying the final contract delta changes
   behavior beyond what was approved, return to specification rather than closing.
-- Record final acceptance, lifecycle state, pending next work, and an Engram summary.
+
+After explicit user acceptance, record it, update lifecycle state and pending next
+work, and save an Engram summary.
 
 ## 8. Resume and improve
 
 At session end or interruption, write a local checkpoint with active spec, phase,
-last completed task, pending/blocked work and next action. Persist authoritative
+last completed task, pending/blocked work and next action. Before a SPEC exists,
+checkpoint the original goal, whether orientation was shown, constitution version,
+answers and pending work instead of fabricating spec state. Persist authoritative
 changes to the shared files first, then save a concise Engram summary. If memory
 becomes unavailable, preserve the checkpoint, mark blocked and restore Engram before
 continuing. Do not lose work by repeatedly retrying a failing service.

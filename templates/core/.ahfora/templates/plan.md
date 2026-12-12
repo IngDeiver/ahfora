@@ -31,13 +31,26 @@ Follow `.ahfora/planning-dialogue.md`. Ask dependent/high-impact choices immedia
 group independent confirmations at the end of the draft. Once asked, stop and wait.
 Reuse approved answers; do not mark a recommendation as the user's choice.
 
-| ID | Question / choice | Timing | Options and recommendation | Status | Actual answer / delegation and reference | Affected sections/tasks |
-| --- | --- | --- | --- | --- | --- | --- |
-| D-001 | TODO | ask-now or end-of-draft | TODO | pending | Awaiting user | TODO |
+### Design and architecture decision register
 
-Statuses: `pending`, `answered`, `delegated` (explicit user-granted scope only).
+| ID / area / change type | Source / requirement | Choice or question, alternatives, recommendation and why | Owner / timing / status / answer or delegation reference | Impact and review trigger | Sections / tasks | Check / expected result / evidence method |
+| --- | --- | --- | --- | --- | --- | --- |
+| D-001 / TODO | TODO | TODO | TODO / ask-now or end-of-draft / pending / awaiting user | TODO | TODO | TODO |
+
+Include new, inherited, changed and retired decisions. Cite the authority even
+when no question was needed. Label planner proposals as such, not user answers.
+Question statuses: `pending`, `answered`, `delegated` (explicit user-granted scope only).
 If no new decisions are needed, state that and reference the confirmed choices.
 Unresolved required decisions, including final confirmations, block readiness.
+
+## Design summary for review
+
+- Flow, source constraints, exceptions and approved overrides: TODO
+- Visual design: preference pending, requested (include mockup), declined (text),
+  or N/A with reason. Specify placement, order and behavior per relevant view.
+- Infrastructure now / deferred / excluded, reasons, risks, owner and revisit trigger: TODO
+- Decision batches, delivery channel, unresolved conflicts and references: TODO
+- Derive the review brief from this register and `tasks.md` per `.ahfora/planning-dialogue.md`.
 
 ## Architecture and responsibilities
 
@@ -76,8 +89,8 @@ Explain proportional use of SOLID and why proposed abstractions are warranted.
 ## Design readiness
 
 - [ ] Architecture and effective planning model are confirmed.
-- [ ] Spec coverage, alternatives and key decisions are explicit.
+- [ ] Sources and design reconcile with the register; all active decisions have tasks and checks.
 - [ ] Tasks have verifiable outcomes and file ownership.
 - [ ] E2E decision and feasible test environments are recorded.
-- [ ] No blocking ambiguity; plan/tasks are ready for user approval.
+- [ ] No blocking ambiguity or unresolved conflict.
 - [ ] Required user decisions, including deferred questions, are answered or explicitly delegated.

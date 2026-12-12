@@ -10,6 +10,8 @@ revision: 1
 Task definitions are approved with the plan. Scope/dependency/acceptance changes
 require a revision and reapproval. Progress and evidence updates do not authorize
 new scope. The orchestrator compares definitions against the approved snapshot.
+Link applicable plan decisions, including inherited constraints, to each task's
+acceptance and evidence. Explain any task without applicable decisions.
 
 ## Task definitions
 
@@ -17,6 +19,7 @@ new scope. The orchestrator compares definitions against the approved snapshot.
 
 - Role and assigned owner: TODO
 - Requirements / scenarios: FR-001 / AC-001, AC-002
+- Plan decisions to implement or preserve: D-001
 - Depends on: none, or task IDs
 - Write scope (files/modules): TODO
 - Work: TODO
@@ -28,6 +31,7 @@ new scope. The orchestrator compares definitions against the approved snapshot.
 
 - Role and assigned owner: qa-engineer / TODO
 - Requirements / scenarios: TODO
+- Plan decisions to verify: TODO
 - Depends on: T-001
 - Write scope: TODO (tests and verification report)
 - Work: TODO

@@ -14,6 +14,7 @@ execution_mode: "<native-subagent or sequential-role>"
 - UTC date and relevant tool versions: TODO
 - Environment, services and test data: TODO
 - Approved verification strategy / E2E decision: TODO
+- Approved task-definition revision and snapshot reference: TODO
 - Integrated code baseline: TODO
 - Isolation/independence limitations: TODO or none
 
@@ -25,6 +26,16 @@ execution_mode: "<native-subagent or sequential-role>"
 
 Cover every in-scope FR/NFR and acceptance scenario. Results: `pass`, `fail`,
 `not-run`, `not-applicable` (only with a justified approved applicability decision).
+
+## Design and architecture evidence
+
+| Decision | Source / task | Check and method | Expected | Observed and environment | Evidence | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| D-001 | TODO | TODO | TODO | TODO | TODO | not-run |
+
+Reconcile every active decision against the integrated baseline above. Identify
+omissions, deviations and stale evidence. A shared check needs a distinct result
+per decision. For visual checks record view and dimensions; separate actions.
 
 ## Executed checks
 
@@ -38,7 +49,7 @@ Cover every in-scope FR/NFR and acceptance scenario. Results: `pass`, `fail`,
 
 ## Findings and correction rounds
 
-| Finding ID | Requirement / scenario | Expected vs actual / reproduction | Severity | Round | State |
+| Finding ID | Requirement / scenario / decision | Expected vs actual / reproduction | Severity | Round | State |
 | --- | --- | --- | --- | --- | --- |
 | TODO | TODO | TODO | TODO | 0 | open |
 

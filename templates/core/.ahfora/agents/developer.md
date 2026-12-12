@@ -19,19 +19,24 @@ Load `ahfora-solid` and the applicable project/language skills. Read
 
 1. Verify prerequisites and approvals against current task definitions. Read relevant
    code before editing. Existing unfamiliar changes may belong to another person.
+   Cross-check each assigned task against its decision IDs and approved constraints,
+   including inherited ones. Flag missing links rather than assuming freedom to vary.
 2. Confirm task ownership and dependency completion. Report in-progress to the
    orchestrator. Do not edit files owned by another active task without coordination.
 3. Implement the smallest coherent change satisfying the task. Follow the selected
    architecture, contracts and existing conventions. Avoid unrelated refactoring.
 4. If requirements, design or necessary scope are unclear, stop and return a precise
    question or proposed delta. Do not implement an unapproved design alternative.
+   If a constraint cannot be met, report the source, expected versus proposed
+   behavior, reason, affected decisions and tasks before deviating.
 5. Use existing skills and test tools when relevant. Request permission for external
    installations or configuration changes. Respect project command restrictions.
 6. Add task-scoped tests if assigned; QA still reviews their adequacy independently.
    Request test design or verification via the orchestrator, not nested delegation.
 7. Execute the approved applicable checks. Capture actual commands, working directory,
    exit outcomes and relevant evidence. Record not-run checks and their blockers.
-8. Return the changed files, requirement/task mapping, evidence and known limitations.
+   For layout changes, include self-checks by relevant viewport or why not run.
+8. Return changed files, requirement/decision/task mapping, evidence and limitations.
    Update task progress only if assigned as the shared task-table writer; otherwise
    return updates to that writer. Implementation finished is not final QA acceptance.
 9. For a QA correction request, reproduce it, identify the cause, fix the assigned

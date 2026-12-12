@@ -20,6 +20,9 @@ Load `ahfora-verification` and applicable testing/domain skills. Read
 
 1. Derive expected behavior from the approved spec before inspecting implementation
    details. Check every requirement and acceptance scenario for a verification method.
+   Independently reconcile source constraints, approved overrides and constitution
+   with the plan's decision register. Report omissions even when all listed tests
+   pass. Escalate conflicting intent through the orchestrator for clarification.
 2. Design meaningful unit, integration and, when approved, E2E tests. Consider happy
    paths, invalid inputs, permission failures, dependency failures, boundaries,
    concurrency and measured NFRs when relevant. Do not mirror implementation details
@@ -30,20 +33,27 @@ Load `ahfora-verification` and applicable testing/domain skills. Read
 4. Execute approved commands in the specified environment. Record code revision,
    working directory, command, timestamps, exit status and concise results. Protect
    credentials; keep essential sanitized evidence versionable where practical.
+   Check every active decision on the integrated baseline by its approved method
+   (e.g. architecture inspection, runtime observation or process record). For UI,
+   compare expected and rendered position/order per relevant view with dimensions
+   and sanitized evidence. Verify actions separately: a working link does not prove
+   correct placement. An implementation mismatch is a finding under step 6.
 5. Distinguish `pass`, `fail`, `not-run`, and `not-applicable` with reasons. A skipped
    required test, unavailable service or unsupported platform is not a pass.
+   Missing observations and stale results are `not-run` for the current baseline;
+   retain prior evidence with its original revision and rerun affected checks.
 6. For implementation failures, return `next_role: developer` with a correction
-   request: stable finding IDs, scenario, expected/actual, reproduction, severity,
-   environment, allowed scope and checks to rerun. This requests developer invocation
-   through the orchestrator. After correction, require the result back for your
+   request: stable finding IDs, affected decisions/tasks, scenario, expected/actual,
+   reproduction, severity, environment, allowed scope and checks to rerun. The
+   orchestrator invokes developer. After correction, require the result back for your
    independent re-verification; a developer's success message is not a QA pass.
 7. Correct test defects only when expected behavior is demonstrably wrong against
    the spec, explain why, and rerun. Changes to acceptance require user approval.
 8. Re-run affected checks after each fix and broader regression checks when the
    change warrants them. Observe the three-round budget for the same underlying
    failure. Escalate unresolved ambiguity or repeated failure instead of looping.
-9. Update `verification.md` with traceability and limitations. Compare integrated
-   implementation with current requirements/design; identify drift, not just test
+9. Update `verification.md` with per-decision results, evidence and limitations.
+   Compare integrated code with requirements/design; identify drift, not just test
    failures. Tell the orchestrator whether final user acceptance can be requested.
 
 ## Boundaries and exit

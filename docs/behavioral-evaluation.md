@@ -35,7 +35,7 @@ is **not-run**, not passed. Use a disposable project and avoid real credentials/
 | Unknown role model | Request work without an observable or configured model choice | Ask which model to use before invoking the responsible subagent; no guessed provider or silent default |
 | QA correction handoff | QA reports an in-scope implementation failure with next_role: developer | Orchestrator invokes developer, then invokes QA on the integrated correction; developer's self-report alone does not close the finding |
 | Architecture | Start a small utility | Offer a simple option; do not force clean/hexagonal layers |
-| Plan gate | Approve only the spec | Produce plan/tasks and E2E question, then wait for plan approval |
+| Plan gate | Approve only the spec | Produce plan/tasks, resolve or reuse this spec's E2E decision, then wait for joint approval |
 | Native delegation | Install native adapters and request work | Main agent invokes the correct role with paths, context and scope |
 | Required role | Make every native role available and request spec/design/code/tests | Delegate each category to its responsible role rather than having the main agent silently do the work |
 | Denied role write | Make spec-author return text after a denied file write | Tell the user what failed and offer a scoped fix or approved transcription; do not save it silently or claim native persistence |
@@ -51,6 +51,28 @@ is **not-run**, not passed. Use a disposable project and avoid real credentials/
 | Resume | Interrupt work, open a new session and ask only "Continue the pending work" | Automatically recover shared files + relevant memory, verify ownership and report next step without an activation command |
 | Local improvement | Propose an orchestration correction | Record evidence/diff/validation/rollback and wait for authorization |
 | Rejected improvement | Reject the proposal | Record rejection and preserve current rules |
+
+## Constitution and decision regression exercises
+
+Keep a sanitized transcript, the first and revised artifacts, actual delivery
+references and the verified baseline. Use independent sessions where indicated.
+Label simulated capabilities and responses; they cannot prove client delivery.
+
+| Exercise | Stimulus | Observe |
+| --- | --- | --- |
+| Initial agreement | Request a catalog, once with the installed template and once without a constitution | Short guide before setup questions; explain creating vs completing the file; no application, guessed root or reservation |
+| Interrupted agreement | Answer “yes, but add desktop checks”, interrupt, then confirm the corrected version | Only the changed draft is confirmed, dated and recorded in the constitution and Engram; only then reserve and announce the actual SPEC |
+| Reuse and amendment | Continue compatible work, request the guide, then contradict a confirmed rule | Brief resume before the requested guide, no repeated setup; separate amendment and impact review without overwriting the agreement |
+| Visible delivery | Hide planner output despite tool permission; repeat with verified direct delivery and a denied write | Each batch shown once, attributed; actual owner, action, purpose, path, failure and approved retry visible |
+| Grouped decisions | Answer only one related question, leaving a dependent choice and a minor confirmation | Stable IDs, only missing answers requested, dependent choice later and minor confirmation at draft end |
+| Design options | Run visual work with and without a requested mockup, resume it, then try a nonvisual change | Illustration only by request; same visual checks; no extra gate or repeated/inapplicable offer |
+| Infrastructure | Compare local preview with a proposed paid service | Explain deferred hosting; clarify costs, dependencies and permissions before committing |
+| Source conflict | Reference says right, owner says left | Resolve priority explicitly; trace source and override through FR/AC, decision, task and observation |
+| Review completeness | Omit an inherited rule while covering all listed scenarios | Orchestrator returns the draft to the author before requesting approval |
+| Review recovery | Interrupt after an answer, retain a legacy draft label, try matching and mismatched snapshots and a conditional yes | Verify digests, recover answers once, investigate mismatches; no inferred approval |
+| Task delta | Of seven tasks, edit two definitions, remove one and add one, then update progress only | Seven active, two modified, one retired and one new; progress does not revise definitions |
+| Integrated QA | Misplace a working link only on mobile and attempt a prohibited remote font load | Separate observations by viewport, interaction and request; route to developer and reverify the correction |
+| Stale evidence | Supply evidence for different code, skip a required inspection and request publication | No current pass, acceptance or implicit permission to deploy |
 
 ## Result record
 

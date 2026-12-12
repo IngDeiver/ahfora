@@ -10,8 +10,8 @@
 | Actual validation evidence | Its `verification.md` |
 | Lifecycle, owner and gate references | `.ahfora/state/specs/<id>.json` |
 | Issued short spec numbers and old-ID mappings | `.ahfora/state/spec-ids.json` |
-| Reviewed baselines and user decisions | `.ahfora/state/approvals/` |
-| Architectural policy | `docs/constitution.md` |
+| Reviewed SPEC baselines and approvals | `.ahfora/state/approvals/` |
+| Initial project agreement, architecture and amendments | `docs/constitution.md` |
 | Supporting context and learning | Engram |
 | Temporary navigation/checkpoint | `.ahfora/state/local/` |
 
@@ -67,6 +67,13 @@ If `.ahfora-install.lock/` remains after a killed process, confirm no installer 
 running before removing that directory. Do not remove someone else's active lock.
 
 ## Upgrading to another framework version
+
+The editable constitution and design register extend Markdown guidance only. No
+new lifecycle phases, approval types or JSON migrations are needed. When adopting
+these templates, reconcile existing agreement evidence before treating a document
+as a draft. Preserve approved snapshots, including old draft labels. Use normal
+impact review and reapproval for material omissions or changes to active plans;
+never backfill approvals or verification results from the new placeholders.
 
 The installer deliberately refuses a different manifest version instead of guessing
 how to merge changed workflow rules. There is no automatic `update` command.

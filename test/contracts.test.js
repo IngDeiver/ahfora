@@ -52,12 +52,41 @@ test('project defaults and artifact templates preserve pending decisions', async
   assert.ok(Object.values(config.modelProfiles['high-reasoning']).every(value => value === null));
   const state = JSON.parse(await readFile(join(root, '.ahfora/templates/spec-state.json')));
   assert.equal(state.phase, 'specifying');
-  assert.ok(Object.values(state.approvals).every(value => value === null));
+  assert.deepEqual(state.approvals, { spec: null, planAndTasks: null, finalAcceptance: null });
   const plan = await readFile(join(root, '.ahfora/templates/plan.md'), 'utf8');
   assert.match(plan, /pending user answer/);
   const verification = await readFile(join(root, '.ahfora/templates/verification.md'), 'utf8');
   assert.match(verification, /Result: not-run/);
   assert.match(verification, /\*\*pending\*\*/);
+});
+
+test('bootstrap and design review introduce no additional SPEC transitions', async () => {
+  const workflow = await readFile(join(root, '.ahfora/workflow.md'), 'utf8');
+  const lifecycle = workflow.split('## 3. Lifecycle')[1].split('## 4.')[0];
+  const transitions = [...lifecycle.matchAll(/^\| `?(\S+?)`? \| `([^`]+)` \|/gm)]
+    .map(([, from, to]) => `${from} → ${to}`);
+  assert.deepEqual(transitions, [
+    'none → specifying',
+    'specifying → awaiting-spec-approval',
+    'awaiting-spec-approval → planning',
+    'planning → awaiting-plan-approval',
+    'awaiting-plan-approval → implementing',
+    'implementing → verifying',
+    'verifying → implementing',
+    'verifying → awaiting-acceptance',
+    'awaiting-acceptance → completed',
+  ]);
+});
+
+test('decision references connect plan, task definitions and unexecuted QA evidence', async () => {
+  const template = name => readFile(join(root, '.ahfora/templates', `${name}.md`), 'utf8');
+  const [plan, tasks, verification] = await Promise.all(['plan', 'tasks', 'verification'].map(template));
+  const decisions = [...plan.matchAll(/^\| (D-\d+)\b.*\|$/gm)].map(match => match[1]);
+  assert.ok(decisions.length > 0);
+  for (const id of decisions) {
+    assert.ok(tasks.split('## Progress')[0].includes(id), `No task definition for ${id}`);
+    assert.match(verification, new RegExp(`^\\| ${id} \\|.*\\| not-run \\|$`, 'm'));
+  }
 });
 
 test('repository documentation references shipped documentation and assets', async () => {

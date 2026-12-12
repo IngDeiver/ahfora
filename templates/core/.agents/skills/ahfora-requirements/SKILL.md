@@ -56,7 +56,8 @@ Keep examples separate from actual requirements; do not import them automaticall
 ## Commands
 
 Use file-reading/search tools to inspect actual contracts and code. No application
-command is prescribed. Verification commands are agreed during planning.
+command is prescribed. Reuse commands confirmed during bootstrap; resolve any
+additional verification needs during planning.
 
 ## Resources
 

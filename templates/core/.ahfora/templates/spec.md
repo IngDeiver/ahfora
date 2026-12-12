@@ -38,6 +38,15 @@ As a <actor>, I want <capability>, so that <outcome>.
 - Limitations: TODO
 - Approved assumptions (decision reference): TODO or none
 
+## Source constraints and exceptions
+
+| Source and location | Instruction / exception | Observable outcome | Requirement / scenario | Conflict resolution or approved override reference |
+| --- | --- | --- | --- | --- |
+| TODO | TODO | TODO | TODO | TODO or none |
+
+Account for exclusions with reasons. Keep visual placement and interaction
+independently testable. Unresolved precedence blocks readiness.
+
 ## Functional requirements
 
 Use EARS-style obligations with explicit actors, triggers/states, response and
@@ -96,4 +105,4 @@ question before requesting approval. Do not convert unanswered questions to fact
 - [ ] FR/NFR obligations are unambiguous and have success/failure coverage.
 - [ ] Every requirement is verifiable; relevant NFRs have actual metrics.
 - [ ] Dependencies, approved assumptions and affected contracts are recorded.
-- [ ] Blocking questions are resolved and user approval is requested separately.
+- [ ] Source constraints are accounted for and blocking questions are resolved.

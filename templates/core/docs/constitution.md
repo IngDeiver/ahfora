@@ -1,14 +1,24 @@
 # Project constitution
 
-Status: **unconfigured**. The orchestrator must discuss and confirm this document
-before the first implementation. On an existing project, inspect actual conventions
-first and propose a baseline; do not replace the architecture merely to fit a template.
+Status: **unconfigured**. The orchestrator presents the saved proposal during
+bootstrap for owner confirmation before reserving the first SPEC ID. Follow
+[workflow §1](../.ahfora/workflow.md). Keep observed conventions distinct from
+agreed rules; a template is not an agreement.
+
+## Project agreement
+
+- Version presented and original goal: TODO
+- Observations and sources: TODO
+- Confirmed choices and references: TODO
+- Recommendations, open questions and deferred items (why / revisit when): TODO
+- Owner's explicit response, version, UTC date and reference: pending
 
 ## Project and actors
 
 - Purpose and intended outcomes: TODO
 - Users, maintainers, and decision owner: TODO
 - Product boundaries and supported environments: TODO
+- Data, infrastructure and operational constraints: TODO or N/A with reason
 - Existing behavior that must be preserved: TODO or N/A with reason
 - Artifact language: English. User conversations follow the user's language.
 
@@ -76,7 +86,7 @@ with the owner before recording them as approved.
 ## Test policy and environments
 
 - Unit/integration scope is risk-driven and specified per change.
-- Ask about E2E during each spec's planning; record yes/no and the reason.
+- During planning reuse this spec's E2E decision or ask; record yes/no and the reason.
 - Default maximum correction rounds for the same failure: 3.
 - Test data, isolation, cleanup, external-service cost constraints: TODO
 - Performance targets and measurement environment: TODO or N/A
@@ -105,6 +115,8 @@ with the owner before recording them as approved.
 
 ## Amendments
 
-Record date (UTC), owner, reason, affected specs, and approval reference for each
-substantial amendment. Save the approved decision to Engram and invalidate affected
-plans when necessary. Project owners can extend this constitution.
+Preserve prior agreements and their history. Propose changes separately and obtain
+owner confirmation before applying them. For each substantial amendment, record
+version, UTC date, owner, reason, affected specs and approval reference. Save the
+approved decision to Engram and invalidate affected plans when necessary. Project
+owners can extend this constitution.

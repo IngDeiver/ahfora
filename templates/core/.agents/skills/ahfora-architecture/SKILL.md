@@ -1,6 +1,6 @@
 ---
 name: ahfora-architecture
-description: "Selects and records proportionate architecture, boundaries and design tradeoffs. Use during first project planning, technical design, or an explicitly proposed architecture change."
+description: "Selects and records proportionate architecture, boundaries and design tradeoffs. Use during bootstrap, technical design, or an explicitly proposed architecture change."
 license: MIT
 metadata:
   author: Deiver
@@ -14,25 +14,25 @@ metadata:
 Architecture organizes responsibilities and change boundaries. SDD organizes the
 development workflow. SOLID guides design decisions. Do not conflate them.
 
-Ask for the first architecture choice, explain tradeoffs, and preserve the decision
-in the constitution and Engram. Existing conventions are evidence; evaluate them
-before proposing replacement. Choose the least complexity that meets the requirements.
+During [bootstrap](../../../.ahfora/workflow.md) the orchestrator uses the goal and
+available evidence to compare viable styles, explain tradeoffs and confirm the first
+architecture in the constitution and Engram. No spec is required for that discussion.
+Prefer the least complexity that meets the need. Reuse the agreement in planning.
 
-Follow [planner dialogue](../../../.ahfora/planning-dialogue.md): ask directly when
-the client supports it, otherwise send questions through the orchestrator without
-transferring the decision to it. Ask blocking choices immediately; group independent
-confirmations at the end of the draft. Once asked, stop and wait. A recommendation
-is not consent, and unanswered deferred questions prevent final readiness.
+## Planning procedure
 
-## Procedure
+Only after spec approval, follow [planner dialogue](../../../.ahfora/planning-dialogue.md).
+Ask directly only through a verified user-visible channel; otherwise send questions
+through the orchestrator. Ask blocking choices immediately; group independent
+confirmations at the end of the draft. Once asked, stop and wait.
 
 1. Read the approved spec, current code, constitution and relevant memory.
 2. Identify drivers: domain complexity, team size, integration boundaries, change
    frequency, runtime constraints, reliability, and testability.
 3. Compare plausible [architecture profiles](references/profiles.md), including a
    simple option. Explain costs of boundaries and abstractions as well as benefits.
-4. Ask the user to confirm a first choice or material change. Stop for the answer.
-   Reuse existing confirmed choices. Record decision IDs and actual user responses;
+4. Ask about unresolved choices or material changes. Stop for the answer.
+   Record inherited choices, decision IDs and actual responses in the plan register;
    do not resolve open choices by presenting a finished plan without asking.
    Request the orchestrator to record the approved decision and its review triggers.
 5. Define modules, responsibilities, interfaces, dependency arrows and data ownership.

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +28,12 @@ test('published tarball includes hidden templates and runs through offline npm e
   assert.match(result.stdout, /installed in/);
   assert.match(result.stdout, /no activation prompt is needed/);
   assert.doesNotMatch(result.stdout, /ask it to read|bootstrap AHFORA/);
+  // Detect missing hidden files and stale instructions in the actual npm distribution.
+  const core = join(root, 'templates/core');
+  for (const path of await readdir(core, { recursive: true })) {
+    if (!path.endsWith('.md')) continue;
+    assert.equal(await readFile(join(destination, path), 'utf8'), await readFile(join(core, path), 'utf8'), path);
+  }
   assert.match(await readFile(join(destination, 'CLAUDE.md'), 'utf8'), /^@AGENTS\.md$/m);
   assert.match(await readFile(join(destination, 'GEMINI.md'), 'utf8'), /^@\.\/AGENTS\.md$/m);
   assert.match(await readFile(join(destination, 'AGENTS.md'), 'utf8'), /AHFORA orchestration contract/);

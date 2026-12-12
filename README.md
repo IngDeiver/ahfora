@@ -37,8 +37,8 @@ With **Node.js 22 or later**, start from your project's root directory:
    > Build a task manager with projects, due dates and reminders.
 
 **AHFORA starts automatically from that request.** The agent checks Engram access,
-asks for missing project decisions and guides you through the SDD workflow. You
-approve the specification, the plan and the verified result as you go.
+explains the workflow and helps you agree on project rules before the first spec.
+You approve the specification, approve the plan and tasks, then accept verified work.
 
 See [installation options](#install-into-a-project) or the
 [full conversational workflow](#start-working-with-your-ai) for more detail.
@@ -150,8 +150,10 @@ assigning application paths or generating code. For existing projects, it asks
 whether to retain the detected layout. The approved paths are recorded in
 `docs/constitution.md` and reused in later sessions and role handoffs.
 
-Those are project decisions, not an activation procedure. Existing confirmed settings
-are reused. Spec, plan and final acceptance still require your approval.
+Before reserving the first spec number, the orchestrator shows you a saved draft of
+`docs/constitution.md`. Request edits in chat and confirm the version you want.
+AHFORA resumes unfinished drafts and reuses confirmed rules. If a request conflicts
+with them, it explains the impact and proposes an amendment.
 
 Then work conversationally:
 
@@ -159,13 +161,16 @@ Then work conversationally:
 2. **Review:** read the resulting `spec.md`, answer questions, and explicitly approve it.
 3. **Plan:** the planner compares approaches and prepares `plan.md` and `tasks.md`.
    It asks blocking decisions immediately and waits; independent confirmations can
-   be grouped at the end of the draft. Your answers determine the design.
-   Confirm the E2E decision and approve the design/task definitions.
+   be grouped at the end of the draft. For visual design, you can opt into a mockup.
+   Review the decision register, infrastructure limits, E2E choice and task summary.
+   Answering a question is separate from approving the plan and tasks together.
 4. **Implement and verify:** developer and QA work within that scope. QA reports
-   evidence and requests developer corrections through the orchestrator; each result
-   goes back to QA until required checks pass or an explicit blocker needs your decision.
+   evidence for requirements and design decisions and requests corrections through
+   the orchestrator. Each result goes back to QA until required checks pass or a
+   blocker needs your decision.
 5. **Accept:** review the integrated result and verification report, then accept it.
-6. **Resume:** “Continue the pending work.” The agent recovers the relevant state.
+6. **Resume:** “Continue the pending work.” The agent summarizes the phase, owner,
+   blockers and next step. Ask for the introductory guide again at any time.
 7. **Maintain:** “Fix this password recovery bug.” The agent locates the affected spec
    and prepares the linked fix.
 
@@ -225,6 +230,12 @@ Before asking requirements questions, the agent identifies what it is preparing:
 
 The same ID/title remains visible in question batches, handoffs and review requests.
 The conversation uses your language; spec documents remain in English.
+
+Review requests link the documents, compare versions and explain what approval
+allows. You can ask for changes in chat. Each document has its own revision;
+task progress alone does not change the approved definitions. The orchestrator
+links the decision record in `.ahfora/state/approvals/` after recording it.
+Acceptance does not authorize publication.
 
 ## Roles and skills
 

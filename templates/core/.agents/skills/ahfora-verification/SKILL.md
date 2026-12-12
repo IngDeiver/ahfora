@@ -26,12 +26,14 @@ requirement. A not-run or skipped required check is a blocker, never a pass.
 | Manual review | Criteria defined in an approved rubric | Usability, visual/accessibility checks not adequately automated |
 
 Choose coverage by risk and requirements, not a fixed percentage. Avoid redundant
-implementation-mirroring tests. Ask about E2E per spec during planning and record
-the answer and tradeoffs. Tools/frameworks come from the project, not AHFORA.
+implementation-mirroring tests. Reuse a confirmed E2E decision for this spec or
+ask during planning and record the answer and tradeoffs. Tools come from the project.
 
 ## Procedure
 
 1. Build requirement → scenario → task → implementation → evidence mapping.
+   Independently trace sources and plan decisions to tasks and current evidence,
+   including constraints that scenario counts alone cannot reveal.
 2. Include relevant happy paths, invalid/boundary input, authorization, dependency
    failures, recovery and concurrency. Explain inapplicable categories.
 3. Agree on commands, environment, test data and cleanup. Ask before adding new
@@ -47,8 +49,9 @@ the answer and tradeoffs. Tools/frameworks come from the project, not AHFORA.
    same underlying failure by default, then stop and ask for a bounded next step.
 7. Recheck affected acceptance and regression criteria after changes. Invalidate
    evidence for code changed after verification.
-8. Fill the [verification report](../../../.ahfora/templates/verification.md), disclose
-   remaining limitations and request final acceptance only when all gates are met.
+8. QA fills the [verification report](../../../.ahfora/templates/verification.md)
+   and discloses limitations. Only the orchestrator requests final acceptance after
+   all gates are met.
 
 ## Commands
 

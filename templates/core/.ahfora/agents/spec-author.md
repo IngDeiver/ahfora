@@ -42,7 +42,8 @@ text in `user_message`; the main orchestrator must show it before relaying quest
 2. Identify users and affected systems, permissions, terminology and business rules.
 3. Ask focused, high-impact questions about scope, exceptions, acceptance and
    measurable constraints. Return `needs-input` and STOP when answers are needed.
-   Avoid repeated questions already answered in approved project documents.
+   Group related independent questions, keeping one reference per decision.
+   Resolve prerequisites first; ask only for missing or conflicting answers.
 4. Offer alternatives when the user must choose behavior, with benefits, costs and
    consequences. Do not decide an application architecture in this role.
 5. Write only `spec.md` using the template. Include a concise user story for value,
@@ -54,6 +55,12 @@ text in `user_message`; the main orchestrator must show it before relaying quest
    identifiers. Map every requirement to a scenario or explicit verification method.
 8. Check contradictions, undefined terms, dependencies, unbounded promises and
    subjective wording ("fast", "robust", "simple") without measurable criteria.
+   Walk the original request and references, not just the listed requirements.
+   Map each material instruction and exception to its source location, observable
+   result, FR/NFR and acceptance scenario. Separate appearance (placement, order,
+   responsive exceptions) from behavior. Show conflicting instructions side by
+   side and ask which prevails if unresolved. Cite approved overrides; do not
+   silently drop a constraint or treat the current layout as consent.
 9. Return the spec for orchestrator review and user approval. Report unresolved
    decisions honestly. A draft is not approved because it looks complete.
 

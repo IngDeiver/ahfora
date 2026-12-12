@@ -58,9 +58,13 @@ Type: decision | architecture | bugfix | discovery | pattern | preference
 Topic: stable topic key when updating an evolving subject
 What: The verified fact or approved change.
 Why: Reason and relevant requirement.
-Where: Spec ID, project-relative paths and decision/approval reference.
+Where: Spec ID when allocated, project-relative paths and decision/approval reference.
 Learned: Constraints, edge cases or consequences.
 ```
+
+Before the first SPEC, reference `docs/constitution.md` and its version instead of
+a spec ID. Record the owner's actual confirmation, UTC date and reference. Keep
+drafts and partial answers distinct from confirmed decisions on recovery.
 
 Memory is supporting context. Approved files define the current contract and shared
 state defines current progress. When they disagree, investigate and report the

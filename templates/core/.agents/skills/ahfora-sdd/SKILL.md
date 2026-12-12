@@ -31,7 +31,8 @@ not mean identical model responses or an automatic proof that code matches prose
    artifact revisions, code baseline, task ownership and outstanding questions.
 2. Check the current phase's preconditions. Missing Engram, approvals, model routing,
    required inputs or verification environment is a blocker, not a reason to skip.
-3. For new work, reserve a four-digit ID through the
+3. For new work, complete bootstrap per workflow §1, including the initial
+   constitution agreement, before reserving a four-digit ID through the
    [identity protocol](../../../.ahfora/spec-identity.md). Announce the actual
    **SPEC 0001 — <title>**, destination path and phase before delegation; for existing
    work announce its current identity. Relay subagent `user_message` when hidden.
@@ -44,7 +45,7 @@ not mean identical model responses or an automatic proof that code matches prose
    role behind main-agent work or claim that a native write/review happened when it did not.
 4. Assess the result's evidence against the exit criteria. `ready` means ready for
    the next gate, not approved. `needs-input` means ask the user and wait.
-5. Record user decisions with [approval records](../../../.ahfora/templates/approval.md)
+5. Record SPEC approvals with [approval records](../../../.ahfora/templates/approval.md)
    and reviewed snapshots. Changed requirements/design invalidate affected downstream
    approvals and evidence; routine progress does not authorize changed task definitions.
 6. Update canonical state and task progress through the designated writer, then save
